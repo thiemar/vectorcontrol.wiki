@@ -85,6 +85,7 @@ necessary.
    also damage other equipment.
 8. Power the ESC up. You will hear a brief, soft chirp as the ESC identifies
    your motor, and current draw should stabilize at less than 100 mA depending
+   on the input voltage.
 
 
 ## Configuration
@@ -251,5 +252,4 @@ in shoot-through on the affected phase and probably quite a bit of smoke.***
 
 ***It may be best to customize your Eclipse toolbar to hide those buttons, as
 they're super-tempting.***
-
 
