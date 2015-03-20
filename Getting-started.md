@@ -1,6 +1,6 @@
 # Getting started
 
-2015-03-18
+Updated 2015-03-20
 
 
 ## Hardware overview
@@ -146,15 +146,26 @@ interface to spin your motor up to a moderate speed (for example, equal to the
 motor's Kv value: 600 rpm if the Kv is 600 rpm / V). If the motor starts
 smoothly, you can increase the current and voltage limits, click
 "Apply configuration", and experiment with higher speeds and dynamic
-setpoints. If the motor starts roughly, the primary tuning parameter is the
-"Speed gain" setting under "Control parameters". Reduce this value for more
-gentle starts; increase the value if the cogging force of your motor prevents
+setpoints. If the motor starts roughly, the primary tuning parameters are
+"Acceleration torque limit" and "Acceleration gain". Reduce either or both of
+these values for more gentle starts and smoother responses to changes in
+throttle; increase the values if the cogging force of your motor prevents
 rotation otherwise.
 
-In general, very little tuning should be required, and the speed gain should
-remain in the range 0.005 to 0.05. Speed bandwidth and acceleration limit
-rarely need adjustment, but can be changed if the ESC loses synchronisation in
-highly dynamic conditions.
+In general, very little tuning should be required: the acceleration gain
+should remain in the range 0.005 to 0.05, and the acceleration torque limit
+should generally be around 20% of the motor's maximum current. The
+"Nominal load torque" value can be set to the current draw at full throttle
+for somewhat faster response to speed inputs, but the default value of 10 A
+is sufficient for most supported motors.
+
+For multirotors and possibly certain fixed-wing configurations, it is more
+appropriate to use the torque controller than the speed controller, as the
+torque controller provides more direct influence over output thrust and
+generally faster response. The only parameter used in torque control mode is
+"Acceleration torque limit"; set this to the largest value at which the motor
+still starts smoothly. A reasonable starting point for this parameter is
+20–50% of the motor's current limit.
 
 
 ## UAVCAN support
