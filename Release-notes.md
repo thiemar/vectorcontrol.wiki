@@ -1,6 +1,6 @@
 # Release notes
 
-2015-03-18
+Updated 2015-03-20
 
 
 ## Anticipated issues
@@ -9,9 +9,6 @@
   enough to start the motor. For compatibility with standard PWM ESCs, it's
   possible that we should increase torque to whatever is required to get the
   motor moving, and then transition to the torque setpoint once running.
-* The PWM input may require additional configuration options to be useful,
-  e.g. minimum and maximum pulse width, and mapping between pulse width and
-  torque or speed setpoints.
 * Very low speed operation (< 40 rpm) is difficult to achieve with the speed
   controller; this would require a position controller to get right.
 * UAVCAN support has not been tested extensively. In particular, it's possible
@@ -22,9 +19,36 @@
   custom framing/scheduling.
 
 
-## Hardware revision 3, firmware commit 4f04458
+## Hardware revision 3, firmware commit 14a58d5 (2015-03-20)
 
-## Known issues — firmware
+### Known issues — firmware
+
+* [OPEN] Start-up in reverse is not reliable.
+* [FIXED] Start-up with high speed setpoints and high-inertia loads is not
+  bulletproof. Maximum torque during start-up should be limited, possibly
+  requiring another configuration parameter.
+* [FIXED] The PWM input may require additional configuration options to be
+  useful, e.g. minimum and maximum pulse width, and mapping between pulse
+  width and torque or speed setpoints.
+
+### Known issues — hardware
+
+* [OPEN] The Fischl USBtin adapters we shipped on or prior to the 18th March
+  do not have CAN termination enabled. Depending on your network
+  configuration, this may cause unreliable communications. If you're not able
+  to connect to the ESC(s), try shorting the two large vias closest to the
+  ground (black) wire on the USBtin PCB to enable termination. If this solves
+  the problem, solder a link between those vias.
+* [OPEN] UAVCAN to UAVCAN cables are too fragile.
+* [OPEN] No thermal solution available; if running above 16 V, 20 A ensure
+  adequate airflow is available and keep an eye on temperature. The suggested
+  limit with no heatsink is 27 V, 20 A but thermal issues may be encountered
+  below this limit depending on airflow and ambient temperature.
+
+
+## Hardware revision 3, firmware commit 4f04458 (2015-03-18)
+
+### Known issues — firmware
 
 * [OPEN] Start-up in reverse is not reliable.
 * [OPEN] Start-up with high speed setpoints and high-inertia loads is not
@@ -46,7 +70,7 @@
   (especially low-Kv pancakes). This generally involves rough start-up, but
   once the HFI speed threshold is exceeded the motor runs normally.
 
-## Known issues — hardware
+### Known issues — hardware
 
 * [NEW] The Fischl USBtin adapters we shipped on or prior to the 18th March do
   not have CAN termination enabled. Depending on your network configuration,
@@ -61,7 +85,7 @@
   below this limit depending on airflow and ambient temperature.
 
 
-## Hardware revision 3, firmware commit aa124d5
+## Hardware revision 3, firmware commit aa124d5 (2015-03-17)
 
 ### Known issues — firmware
 
