@@ -1,6 +1,6 @@
 # Release notes
 
-Updated 2015-03-21
+Updated 2015-03-22
 
 
 ## Anticipated issues
@@ -9,14 +9,43 @@ Updated 2015-03-21
   enough to start the motor. For compatibility with standard PWM ESCs, it's
   possible that we should increase torque to whatever is required to get the
   motor moving, and then transition to the torque setpoint once running.
-* Very low speed operation (< 40 rpm) is difficult to achieve with the speed
-  controller; this would require a position controller to get right.
+* Very low speed operationis difficult to achieve with the speed controller;
+  this would require a position controller to get right.
 * UAVCAN support has not been tested extensively. In particular, it's possible
   that busy CAN buses will increase processing latency to an unacceptable
   degree (hardware filtering is not yet implemented).
 * For flash capacity reasons, the ESC uses a custom UAVCAN implementation.
   It would be better to re-use the libuavcan [de-]serialization code with
   custom framing/scheduling.
+
+
+## Hardware revision 3, firmware commit 18df8c7 (2015-03-22)
+
+### Known issues — firmware
+
+* [NEW] Unloaded motors running at maximum speed sometimes fail to spin down
+  when the "Stop Motor" button is clicked. To spin down a motor in this state,
+  change the setpoint mode to "torque", enter "-100", and click
+  "Start Motor".
+* [OPEN] Start-up in reverse is not reliable.
+* [NEW,FIXED] User interface displays a completely blank screen when no ESC is
+  found.
+* [FIXED] Rotor angle estimation can be unreliable when using high-Kv motors
+  unloaded at high speeds. This can cause ESC damage.
+
+### Known issues — hardware
+
+* [OPEN] The Fischl USBtin adapters we shipped on or prior to the 18th March
+  do not have CAN termination enabled. Depending on your network
+  configuration, this may cause unreliable communications. If you're not able
+  to connect to the ESC(s), try shorting the two large vias closest to the
+  ground (black) wire on the USBtin PCB to enable termination. If this solves
+  the problem, solder a link between those vias.
+* [OPEN] UAVCAN to UAVCAN cables are too fragile.
+* [OPEN] No thermal solution available; if running above 16 V, 20 A ensure
+  adequate airflow is available and keep an eye on temperature. The suggested
+  limit with no heatsink is 27 V, 20 A but thermal issues may be encountered
+  below this limit depending on airflow and ambient temperature.
 
 
 ## Hardware revision 3, firmware commit c09a957 (2015-03-21)
