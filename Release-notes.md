@@ -1,6 +1,6 @@
 # Release notes
 
-Updated 2015-03-22
+Updated 2015-03-23
 
 
 ## Anticipated issues
@@ -17,6 +17,31 @@ Updated 2015-03-22
 * For flash capacity reasons, the ESC uses a custom UAVCAN implementation.
   It would be better to re-use the libuavcan [de-]serialization code with
   custom framing/scheduling.
+
+
+## Hardware revision 3, firmware commit 681bfcb (2015-03-23)
+
+### Known issues — firmware
+
+* [OPEN] Start-up in reverse is not reliable.
+* [FIXED] Unloaded motors running at maximum speed sometimes fail to spin down
+  when the "Stop Motor" button is clicked. To spin down a motor in this state,
+  change the setpoint mode to "torque", enter "-100", and click
+  "Start Motor".
+
+### Known issues — hardware
+
+* [OPEN] The Fischl USBtin adapters we shipped on or prior to the 18th March
+  do not have CAN termination enabled. Depending on your network
+  configuration, this may cause unreliable communications. If you're not able
+  to connect to the ESC(s), try shorting the two large vias closest to the
+  ground (black) wire on the USBtin PCB to enable termination. If this solves
+  the problem, solder a link between those vias.
+* [OPEN] UAVCAN to UAVCAN cables are too fragile.
+* [OPEN] No thermal solution available; if running above 16 V, 20 A ensure
+  adequate airflow is available and keep an eye on temperature. The suggested
+  limit with no heatsink is 27 V, 20 A but thermal issues may be encountered
+  below this limit depending on airflow and ambient temperature.
 
 
 ## Hardware revision 3, firmware commit 18df8c7 (2015-03-22)
