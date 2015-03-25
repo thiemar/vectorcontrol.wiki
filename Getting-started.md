@@ -1,6 +1,6 @@
 # Getting started
 
-Updated 2015-03-20
+Updated 2015-03-25
 
 
 ## Hardware overview
@@ -35,8 +35,12 @@ The S2740VC uses an STM32F302 MCU, so a variety of toolchains can be used. The
 firmware contains an Eclipse project which builds using gcc, with debugging
 via gdb and OpenOCD.
 
-A virtual machine with all the necessary software pre-installed can be
-downloaded from here (3.17 GiB): http://thiemar.com/downloads/stm32-toolchain.ova
+A VMware virtual machine with all the necessary software pre-installed can be
+downloaded from here (3.2 GB):
+http://thiemar.com/downloads/stm32-toolchain.ova
+
+The same virtual machine, packaged for VirtualBox, can be downloaded here (2.9 GB):
+http://thiemar.com/downloads/stm32-toolchain.zip
 
 The username for this machine is dev, and the password is dev.
 
@@ -234,8 +238,8 @@ If speed control is in use, two tests are recommended prior to flight:
 
 This first test causes the motor to accelerate from a very low speed to full
 throttle in the shortest time possible. If the ESC loses sync during the step,
-reduce the speed gain, speed bandwidth, current limit and/or acceleration
-limit.
+reduce the acceleration gain, acceleration torque limit, current limit and/or
+acceleration rise time.
 
 * Control mode: rpm
 * Command type: sweep
@@ -248,8 +252,8 @@ limit.
 This test causes the motor to follow a sinusoidal setpoint increasing in
 frequency from 0.25 Hz to 4 Hz, over its full speed range. If the ESC loses
 sync during the high-frequency part of the sweep, or motor vibration or prop
-load is unacceptable, reduce the acceleration limit until the speed response
-is sufficiently diminished in magnitude.
+load is unacceptable, reduce the acceleration gain and/or acceleration rise
+time until the speed response is sufficiently diminished in magnitude.
 
 
 ## Development notes
