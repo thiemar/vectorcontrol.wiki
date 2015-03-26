@@ -31,10 +31,6 @@ link between those vias.
 
 ## Software preparation
 
-The S2740VC uses an STM32F302 MCU, so a variety of toolchains can be used. The
-firmware contains an Eclipse project which builds using gcc, with debugging
-via gdb and OpenOCD.
-
 A VMware virtual machine with all the necessary software pre-installed can be
 downloaded from here (3.2 GB):
 http://thiemar.com/downloads/stm32-toolchain.ova
@@ -42,20 +38,52 @@ http://thiemar.com/downloads/stm32-toolchain.ova
 The same virtual machine, packaged for VirtualBox, can be downloaded here (2.9 GB):
 http://thiemar.com/downloads/stm32-toolchain.zip
 
+If downloading the VirtualBox image, you will need to edit line 12 of the
+.vbox file to reflect the full path to the .vmdk file.
+
 The username for this machine is dev, and the password is dev.
 
-The firmware is in a git repository located at
-`/home/dev/workspace/vectorcontrol`; the default Eclipse workspace includes
-that project so it will load when Eclipse is opened.
+The software is in a git repository located at
+`/home/dev/workspace/vectorcontrol`.
 
-If you do *not* use the virtual machine, follow these steps:
+Alternatively:
+1. Install Python (version 2.6 or later).
+2. Install the Python `pip` package (see https://pip.pypa.io/en/latest/installing.html).
+3. Run `pip install tornado>=4.0 pyserial`.
+4. Clone the software repository at https://github.com/thiemar/vectorcontrol.git
+   (if you do not have access to this repository, contact ben_dyer@mac.com).
+
+
+## Toolchain preparation
+
+The S2740VC uses an STM32F302 MCU, so a variety of toolchains can be used. The
+firmware contains an Eclipse project which builds using gcc, with debugging
+via gdb and OpenOCD.
+
+The default Eclipse workspace includes the firmware project so it will load
+when Eclipse is opened.
+
+If you do *not* use the virtual machine, complete the steps under
+"Software preparation" above, then:
 
 1. Ensure you have git and a functioning ARM toolchain installed.
-2. Install Python (version 2.6 or later).
-3. Install the Python `pip` package (see https://pip.pypa.io/en/latest/installing.html).
-4. Run `pip install tornado>=4.0 pyserial`.
-5. Clone the firmware repository at https://github.com/thiemar/vectorcontrol.git
-   (if you do not have access to this repository, contact ben_dyer@mac.com).
+2. Install Eclipse Luna for C/C++ developers from
+   https://www.eclipse.org/downloads/packages/eclipse-ide-cc-developers/lunasr2
+3. Open Eclipse.
+4. Select and install the "CDT main" options via Help > Install New Software…
+5. Add the "GNU ARM Eclipse" plug-ins via the "Add…" button next to the
+   "Work with:" drop-down in Help > Install New Software…
+6. Select and install all packages in GNU ARM C/C++ Cross Development Tools
+7. Install GCC and related tools from https://launchpad.net/gcc-arm-embedded
+8. Install the GNU build tools from
+   http://sourceforge.net/projects/gnuarmeclipse/files/Build%20Tools/
+9. Go to Window > Preferences > C/C++ > Build > Environment, create a new PATH
+   variable, and add the install directories for the two GNU tools packages
+   above.
+10. In Eclipse, go to File > Import > General > Existing Projects into
+    Workspace, click Next, then click "Browse" next to
+    "Select root directory", select the vectorcontrol directory you checked
+    out while following the "Software preparation" steps, then click "Finish".
 
 
 ## Hardware preparation
@@ -90,6 +118,31 @@ necessary.
 8. Power the ESC up. You will hear a brief, soft chirp as the ESC identifies
    your motor, and current draw should stabilize at less than 100 mA depending
    on the input voltage.
+
+
+## Firmware update
+
+Prior to testing, ensure you are running the latest firmware. This can be
+downloaded from http://thiemar.com/downloads/vectorcontrol-latest.zip
+
+After downloading the .zip archive:
+1. Extract the enclosed .hex file.
+2. Connector your CAN adapter.
+3. `cd` into the `tools` directory in the `vectorcontrol` repository.
+4. Run `python flash.py --node-id 1 --read-config`; you should see a series
+   of parameters representing the current configuration of the ESC.
+5. Run `python flash.py --node-id 1 --firmware /path/to/vectorcontrol.hex`
+   (replacing `/path/to/vectorcontrol.hex` with the path to the .hex file you
+   extracted in step 1).
+6. The firmware update progress will be displayed. Wait for it to complete;
+   after it does, the ESC will restart.
+
+If you are unable to connect to the ESC, ensure it is powered up, and check
+your CAN wiring. In particular, your CAN bus requires at least one device with
+termination. The ESC does not have termination; the Pixhawk always has
+termination enabled on its CAN port, while the supplied USBtin CAN adapter
+has termination disabled by default but selectable via the termination jumper
+(see "Hardware overview" for instructions to enable termination if required).
 
 
 ## Configuration
