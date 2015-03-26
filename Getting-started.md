@@ -167,10 +167,14 @@ Critical parameters are:
 1. The first parameter to configure is the UAVCAN node ID. All your ESCs will
    initially have the same ID, but you will need to set this to a unique value
    from 1 to 125 before multiple ESCs are able to coexist on the same CAN bus.
+   The default ESC node ID is 1, the same as the Pixhawk. Before running a
+   Pixhawk on the same UAVCAN bus you will need to change the ESC's node ID to
+   another value, e.g. 10.
 2. If you intend to use UAVCAN with multiple ESCs, the ESC index should be
    set. This is essentially equivalent to the RC channel in traditional PWM
    setups; PWM channel 1 should be set as ESC index 0, PWM channel 2 should be
-   set as ESC index 1, and so forth.
+   set as ESC index 1, and so forth. There is no relationship between node ID
+   and ESC index.
 3. Click "Apply configuration" to save changes to flash and restart the ESC.
 
 Once the ESC starts up (there will be a chirp from the motor, and the uptime
@@ -226,6 +230,43 @@ generally faster response. The only parameter used in torque control mode is
 still starts smoothly. A reasonable starting point for this parameter is
 20–50% of the motor's current limit.
 
+Prior to using PWM input, you will need to configure the PWM input parameters.
+These are:
+
+1. PWM control mode: Either "speed" or "torque", this parameter determines
+   which motor controller is used when under PWM control. "torque" is most
+   similar to conventional ESCs, and most appropriate for multirotors. "speed"
+   mode will cause the motor to spin at a specific speed, and dynamically vary
+   torque to maintain that speed.
+2. PWM min pulse width: The minimum pulse width in µs at which the motor will
+   spin.
+3. PWM max pulse width: The maximum pulse width in µs. Pulses wider than this
+   will be clipped to this value.
+4. PWM deadband width: The width of the throttle deadband in µs. Any input
+   within this range around zero throttle is considered to be zero. Most
+   useful when motor reverse is used and zero throttle is configured in the
+   middle of the PWM pulse width range.
+5. PWM control offset: Determines the offset of the zero throttle point. If
+   set to 0, zero throttle occurs at a pulse width equal to the
+   "PWM min pulse width" setting. If set to 0.5, zero throttle occurs at
+   half-way between "PWM min pulse width" and "PWM max pulse width". If set
+   to 1.0, the entire PWM range is negative and zero throttle occurs at
+   "PWM max pulse width".
+6. PWM control curve: Determines the relationship between input and output
+   throttle values. "sqrt" results in the output throttle value being
+   proportional to the square root of the input throttle value; "linear"
+   results in the output throttle value being directly proportional to the
+   inptu throttle value; "quadratic" results in the output throttle value
+   being proportional to the square of the input throttle value.
+7. PWM control min: The smallest non-zero throttle setpoint which will be
+   output by a valid PWM signal. If "PWM control mode" is "speed", this value
+   is the minimum speed in rpm; if "PWM control mode" is "torque", this value
+   is the minimum torque expressed as a fraction of current draw multiplied
+   by 8191. That is, 8191 corresponds to a torque controller setpoint of
+   "Current limit" amps.
+8. PWM control max: The largest throttle setpoint which will be output by a
+   valid PWM signal. Units are the same as "PWM control min".
+
 
 ## UAVCAN support
 
@@ -260,6 +301,11 @@ Two tools are relevant:
   network as node ID 126. This tool provides a command-line interface to
   configure, restart and get information from any node on the network. Type
   `help` and press enter for a command listing.
+
+The PX4ESC project includes a program called `uavcan_tool` which can be used to
+send ESC throttle commands, and read ESC status packets. To install this,
+visit https://github.com/PX4/px4esc and follow the instructions in the README
+file.
 
 
 ## PWM support
