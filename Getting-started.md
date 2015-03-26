@@ -47,6 +47,7 @@ The software is in a git repository located at
 `/home/dev/workspace/vectorcontrol`.
 
 Alternatively:
+
 1. Install Python (version 2.6 or later).
 2. Install the Python `pip` package (see https://pip.pypa.io/en/latest/installing.html).
 3. Run `pip install tornado>=4.0 pyserial`.
@@ -126,6 +127,7 @@ Prior to testing, ensure you are running the latest firmware. This can be
 downloaded from http://thiemar.com/downloads/vectorcontrol-latest.zip
 
 After downloading the .zip archive:
+
 1. Extract the enclosed .hex file.
 2. Connector your CAN adapter.
 3. `cd` into the `tools` directory in the `vectorcontrol` repository.
