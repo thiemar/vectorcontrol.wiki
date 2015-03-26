@@ -1,6 +1,6 @@
 # Getting started
 
-Updated 2015-03-25
+Updated 2015-03-26
 
 
 ## Hardware overview
@@ -181,11 +181,12 @@ Before these tools can be run, SocketCAN must be started. The version of
 appear to work, so instead, open a new console window and run the following
 commands:
 
-    sudo modprobe can && sudo modprobe can-raw && sudo modprobe slcan0
+    sudo modprobe can && sudo modprobe can-raw && sudo modprobe slcan
     sudo slcan_attach -f -o -s8 -c -w /dev/ttyACM0
 
 (Depending on the device your CAN adapter was enumerated as, you may need to
-replace `/dev/ttyACM0` with `/dev/ttyACM1` or similar.)
+replace `/dev/ttyACM0` with `/dev/ttyACM1` or similar; the adapter may also
+be enumerated as `/dev/ttyUSB<n>`.)
 
 This command does not exit; while it is running, the SocketCAN device `slcan0`
 will be available. Once complete, you can terminate `slcan_attach` by typing
