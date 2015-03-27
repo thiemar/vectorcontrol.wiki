@@ -1,6 +1,6 @@
 # Release notes
 
-Updated 2015-03-26
+Updated 2015-03-27
 
 
 ## Anticipated issues
@@ -9,7 +9,7 @@ Updated 2015-03-26
   enough to start the motor. For compatibility with standard PWM ESCs, it's
   possible that we should increase torque to whatever is required to get the
   motor moving, and then transition to the torque setpoint once running.
-* Very low speed operationis difficult to achieve with the speed controller;
+* Very low speed operation is difficult to achieve with the speed controller;
   this would require a position controller to get right.
 * UAVCAN support has not been tested extensively. In particular, it's possible
   that busy CAN buses will increase processing latency to an unacceptable
@@ -19,15 +19,38 @@ Updated 2015-03-26
   custom framing/scheduling.
 
 
+## Hardware revision 3, firmware commit ac3db3a (2015-03-27)
+
+### Known issues — firmware
+
+* [OPEN] Start-up in reverse is not reliable.
+* [NEW,FIXED] Some motors have fewer than 4 poles, below the minimum for the
+  motor_num_poles parameter.
+
+### Known issues — hardware
+
+* [OPEN] The Fischl USBtin adapters we shipped on or prior to the 18th March
+  do not have CAN termination enabled. Depending on your network
+  configuration, this may cause unreliable communications. If you're not able
+  to connect to the ESC(s), try shorting the two large vias closest to the
+  ground (black) wire on the USBtin PCB to enable termination. If this solves
+  the problem, solder a link between those vias.
+* [OPEN] UAVCAN to UAVCAN cables are too fragile.
+* [OPEN] No thermal solution available; if running above 16 V, 20 A ensure
+  adequate airflow is available and keep an eye on temperature. The suggested
+  limit with no heatsink is 27 V, 20 A but thermal issues may be encountered
+  below this limit depending on airflow and ambient temperature.
+
+
 ## Hardware revision 3, firmware commit 0354930 (2015-03-26)
 
 ### Known issues — firmware
 
 * [OPEN] Start-up in reverse is not reliable.
-* [NEW,FIXED] UAVCAN RawCommand values above 4095 result in negative rotation
+* [NEW,FIXED] UAVCAN RawCommand values above 4095 result in negative rotation.
 * [NEW,FIXED] UAVCAN EscStatus messages are not given IDs compliant with the
-  spec
-* [NEW,FIXED] PWM input throttle curve and min/max setpoints are out of order
+  spec.
+* [NEW,FIXED] PWM input throttle curve and min/max setpoints are out of order.
 
 ### Known issues — hardware
 
