@@ -1,6 +1,6 @@
 # Getting started
 
-Updated 2015-03-26
+Updated 2015-03-27
 
 
 ## Hardware overview
@@ -46,7 +46,22 @@ The username for this machine is dev, and the password is dev.
 The software is in a git repository located at
 `/home/dev/workspace/vectorcontrol`.
 
-Alternatively:
+In order to access the firmware, you will need to configure the VM to
+authenticate using your GitHub account as described here:
+https://help.github.com/articles/which-remote-url-should-i-use/
+
+By default, the repository on the VM uses SSH authentication, but if you
+prefer HTTPS, run the following commands:
+
+    cd /home/dev/workspace/vectorcontrol
+    git remote set-url origin https://github.com/thiemar/vectorcontrol.git
+
+After configuring authentication, run:
+
+    cd /home/dev/workspace/vectorcontrol
+    git pull
+
+Alternatively, if not using the VM:
 
 1. Install Python (version 2.6 or later).
 2. Install the Python `pip` package (see https://pip.pypa.io/en/latest/installing.html).
