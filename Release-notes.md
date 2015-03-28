@@ -1,6 +1,6 @@
 # Release notes
 
-Updated 2015-03-27
+Updated 2015-03-28
 
 
 ## Anticipated issues
@@ -17,6 +17,27 @@ Updated 2015-03-27
 * For flash capacity reasons, the ESC uses a custom UAVCAN implementation.
   It would be better to re-use the libuavcan [de-]serialization code with
   custom framing/scheduling.
+
+
+## Hardware revision 3, firmware commit 4a1d232 (2015-03-28)
+
+### Known issues — firmware
+
+* [FIXED] Start-up in reverse is not reliable.
+
+### Known issues — hardware
+
+* [OPEN] The Fischl USBtin adapters we shipped on or prior to the 18th March
+  do not have CAN termination enabled. Depending on your network
+  configuration, this may cause unreliable communications. If you're not able
+  to connect to the ESC(s), try shorting the two large vias closest to the
+  ground (black) wire on the USBtin PCB to enable termination. If this solves
+  the problem, solder a link between those vias.
+* [OPEN] UAVCAN to UAVCAN cables are too fragile.
+* [OPEN] No thermal solution available; if running above 16 V, 20 A ensure
+  adequate airflow is available and keep an eye on temperature. The suggested
+  limit with no heatsink is 27 V, 20 A but thermal issues may be encountered
+  below this limit depending on airflow and ambient temperature.
 
 
 ## Hardware revision 3, firmware commit ac3db3a (2015-03-27)
