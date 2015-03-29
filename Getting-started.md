@@ -1,6 +1,6 @@
 # Getting started
 
-Updated 2015-03-27
+Updated 2015-03-29
 
 
 ## Hardware overview
@@ -146,9 +146,11 @@ After downloading the .zip archive:
 1. Extract the enclosed .hex file.
 2. Connector your CAN adapter.
 3. `cd` into the `tools` directory in the `vectorcontrol` repository.
-4. Run `python flash.py --node-id 1 --read-config`; you should see a series
-   of parameters representing the current configuration of the ESC.
-5. Run `python flash.py --node-id 1 --firmware /path/to/vectorcontrol.hex`
+4. Run `python flash.py --node-id 1 --read-config /dev/ttyACM0` (you may need
+   to change `/dev/ttyACM0` to point to the CAN adapter's tty device); you
+   should see a series of parameters representing the current configuration of
+   the ESC.
+5. Run `python flash.py --node-id 1 --firmware /path/to/vectorcontrol.hex /dev/ttyACM0`
    (replacing `/path/to/vectorcontrol.hex` with the path to the .hex file you
    extracted in step 1).
 6. The firmware update progress will be displayed. Wait for it to complete;
