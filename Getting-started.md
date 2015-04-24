@@ -225,7 +225,7 @@ counter will reset), configure the motor paramters:
 After these parameters have been configured, use the "Setpoint" section of the
 interface to spin your motor up to a moderate speed (for example, equal to the
 motor's Kv value: 600 rpm if the Kv is 600 rpm / V). To do this, set the
-"Control mode" field to "rpm", and enter the desired RPM into the "Setpoint"
+"Control mode" field to "rpm", and enter the desired rpm into the "Setpoint"
 field.
 
 If the motor starts smoothly, you can increase the current and voltage limits,
@@ -244,7 +244,7 @@ for somewhat faster response to speed inputs, but the default value of 10 A
 is sufficient for most supported motors.
 
 For multirotors and possibly certain fixed-wing configurations, it is more
-appropriate to use the torque controller than the speed controller, as the
+appropriate to use the torque controller than the rpm controller, as the
 torque controller provides more direct influence over output thrust and
 generally faster response. The only parameter used in torque control mode is
 "Acceleration torque limit"; set this to the largest value at which the motor
@@ -257,8 +257,8 @@ These are:
 1. PWM control mode: Either "speed" or "torque", this parameter determines
    which motor controller is used when under PWM control. "torque" is most
    similar to conventional ESCs, and most appropriate for multirotors. "speed"
-   mode will cause the motor to spin at a specific speed, and dynamically vary
-   torque to maintain that speed.
+   (aka rpm) mode will cause the motor to spin at a specific rpm, and
+   dynamically vary torque to maintain that rpm.
 2. PWM min pulse width: The minimum pulse width in µs at which the motor will
    spin.
 3. PWM max pulse width: The maximum pulse width in µs. Pulses wider than this
@@ -334,7 +334,7 @@ file.
 For compatibility with conventional RC equipment outputting PWM throttle
 signals, the S2740VC includes a 3-pin 0.1" to UAVCAN adapter cable. The
 firmware recognises 3.3–5 V pulses ranging in duration from 1000–2000 µs as
-PWM throttle commands, and translates them to a speed or torque controller
+PWM throttle commands, and translates them to an rpm or torque controller
 setpoint based on your PWM input configuration (see "Configuration" above).
 
 Ensure that no CAN equipment is connected to the S2740VC while PWM input is
@@ -348,12 +348,12 @@ Before using the ESC in an aircraft, ensure that you have conducted tests with
 the motor and propeller you will use, and the ESC functions reliably with that
 combination.
 
-If speed control is in use, two tests are recommended prior to flight:
+If rpm control is in use, two tests are recommended prior to flight:
 
 * Control mode: rpm
 * Command type: step
 * From setpoint: your motor's Kv rating in rpm
-* To setpoint: your motor's maximum achievable speed
+* To setpoint: your motor's maximum achievable speed in rpm
 * Low time: 1 s
 * Rise time: 0.01 s
 * High time: 1 s
