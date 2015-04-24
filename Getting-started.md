@@ -1,6 +1,6 @@
 # Getting started
 
-Updated 2015-03-29
+Updated 2015-04-24
 
 
 ## Hardware overview
@@ -13,6 +13,7 @@ Depending on the hardware options you selected, you will have received:
 * S2740VC ESC
 * 15 cm 3-pin 0.1" PWM to UAVCAN adapter cable (twisted red, brown and yellow)
 * 15 cm 4-pin Pixhawk DF13 to UAVCAN adapter cable (black wires)
+* 30 cm UAVCAN to UAVCAN cable (black)
 * ST-Link/v2 USB to JTAG/SWD debugger with 20-pin ribbon connector
 * 20-pin to mini 10-pin JTAG/SWD debug adapter
 * Mini-USB cable
@@ -223,9 +224,12 @@ counter will reset), configure the motor paramters:
 
 After these parameters have been configured, use the "Setpoint" section of the
 interface to spin your motor up to a moderate speed (for example, equal to the
-motor's Kv value: 600 rpm if the Kv is 600 rpm / V). If the motor starts
-smoothly, you can increase the current and voltage limits, click
-"Apply configuration", and experiment with higher speeds and dynamic
+motor's Kv value: 600 rpm if the Kv is 600 rpm / V). To do this, set the
+"Control mode" field to "rpm", and enter the desired RPM into the "Setpoint"
+field.
+
+If the motor starts smoothly, you can increase the current and voltage limits,
+click "Apply configuration", and experiment with higher speeds and dynamic
 setpoints. If the motor starts roughly, the primary tuning parameters are
 "Acceleration torque limit" and "Acceleration gain". Reduce either or both of
 these values for more gentle starts and smoother responses to changes in
