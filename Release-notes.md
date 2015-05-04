@@ -1,6 +1,6 @@
 # Release notes
 
-Updated 2015-03-28
+Updated 2015-05-04
 
 
 ## Anticipated issues
@@ -11,12 +11,44 @@ Updated 2015-03-28
   motor moving, and then transition to the torque setpoint once running.
 * Very low speed operation is difficult to achieve with the speed controller;
   this would require a position controller to get right.
-* UAVCAN support has not been tested extensively. In particular, it's possible
-  that busy CAN buses will increase processing latency to an unacceptable
-  degree (hardware filtering is not yet implemented).
-* For flash capacity reasons, the ESC uses a custom UAVCAN implementation.
-  It would be better to re-use the libuavcan [de-]serialization code with
-  custom framing/scheduling.
+* UAVCAN support has not been tested extensively. In particular, it's
+  possible that busy CAN buses will increase processing latency to an
+  unacceptable degree (hardware filtering is not yet implemented).
+* For flash capacity reasons, the ESC uses a custom UAVCAN
+  implementation. It would be better to re-use the libuavcan
+  [de-]serialization code with custom framing/scheduling.
+
+
+## Hardware revision 3, firmware commit 1f3191f (2015-05-04)
+
+### Changes — firmware
+
+* PWM control parameters default to more reasonable values.
+
+### Known issues — firmware
+
+* [OPEN] Start-up in torque control mode is difficult to tune for some motors.
+* [OPEN] Configuration of motors with unknown pole counts is difficult.
+* [NEW,FIXED] Parameters are not updated when flashing firmware via CAN.
+* [NEW,FIXED] Empty CAN messages are sent every millisecond.
+* [NEW,FIXED] Motor Kv conversion factor is wrong for motors with low pole
+  counts.
+* [NEW,FIXED] PWM control mode and control curve parameters can't be set via
+  the UI.
+
+### Known issues — hardware
+
+* [OPEN] No thermal solution available; if running above 16 V, 20 A ensure
+  adequate airflow is available and keep an eye on temperature. The suggested
+  limit with no heatsink is 27 V, 20 A but thermal issues may be encountered
+  below this limit depending on airflow and ambient temperature.
+* [FIXED] The Fischl USBtin adapters we shipped on or prior to the 18th March
+  do not have CAN termination enabled. Depending on your network
+  configuration, this may cause unreliable communications. If you're not able
+  to connect to the ESC(s), try shorting the two large vias closest to the
+  ground (black) wire on the USBtin PCB to enable termination. If this solves
+  the problem, solder a link between those vias.
+* [FIXED] UAVCAN to UAVCAN cables are too fragile.
 
 
 ## Hardware revision 3, firmware commit 4a1d232 (2015-03-28)
