@@ -1,14 +1,10 @@
 # Release notes
 
-Updated 2015-05-04
+Updated 2015-05-06
 
 
 ## Anticipated issues
 
-* In torque control mode, the initial torque setpoint needs to be set high
-  enough to start the motor. For compatibility with standard PWM ESCs, it's
-  possible that we should increase torque to whatever is required to get the
-  motor moving, and then transition to the torque setpoint once running.
 * Very low speed operation is difficult to achieve with the speed controller;
   this would require a position controller to get right.
 * UAVCAN support has not been tested extensively. In particular, it's
@@ -17,6 +13,27 @@ Updated 2015-05-04
 * For flash capacity reasons, the ESC uses a custom UAVCAN
   implementation. It would be better to re-use the libuavcan
   [de-]serialization code with custom framing/scheduling.
+
+
+## Hardware revision 3, firmware commit f15ac82 (2015-05-06)
+
+### Known issues — firmware
+
+* [OPEN] Configuration of motors with unknown pole counts is difficult.
+* [NEW,FIXED] Max speed parameter is not respected in speed or torque control
+  modes.
+* [FIXED] Start-up in torque control mode is difficult to tune for some motors.
+* [FIXED] In torque control mode, the initial torque setpoint needs to be set
+  high enough to start the motor. For compatibility with standard PWM ESCs,
+  it's possible that we should increase torque to whatever is required to get
+  the motor moving, and then transition to the torque setpoint once running.
+
+### Known issues — hardware
+
+* [OPEN] No thermal solution available; if running above 16 V, 20 A ensure
+  adequate airflow is available and keep an eye on temperature. The suggested
+  limit with no heatsink is 27 V, 20 A but thermal issues may be encountered
+  below this limit depending on airflow and ambient temperature.
 
 
 ## Hardware revision 3, firmware commit 1f3191f (2015-05-04)
