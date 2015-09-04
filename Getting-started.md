@@ -34,14 +34,13 @@ link between those vias.
 ## Software preparation
 
 A VMware virtual machine with all the necessary software pre-installed can be
-downloaded from here (3.2 GB):
-http://thiemar.com/downloads/stm32-toolchain.ova
+downloaded from the following locations.
 
-The same virtual machine, packaged for VirtualBox, can be downloaded here (2.9 GB):
-http://thiemar.com/downloads/stm32-toolchain.zip
+Mac OS X/Linux (2.99 GB):
+http://thiemar.com/downloads/stm32-toolchain.vmwarevm.zip
 
-If downloading the VirtualBox image, you will need to edit line 12 of the
-.vbox file to reflect the full path to the .vmdk file.
+Windows (2.17 GB):
+http://thiemar.com/downloads/stm32-toolchain.7z
 
 The username for this machine is dev, and the password is dev.
 
