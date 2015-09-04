@@ -3,18 +3,6 @@
 Updated 2015-09-04
 
 
-## Anticipated issues
-
-* [FIXED] Very low speed operation is difficult to achieve with the speed
-  controller; this would require a position controller to get right.
-* [FIXED] UAVCAN support has not been tested extensively. In particular, it's
-  possible that busy CAN buses will increase processing latency to an
-  unacceptable degree (hardware filtering is not yet implemented).
-* [FIXED] For flash capacity reasons, the ESC uses a custom UAVCAN
-  implementation. It would be better to re-use the libuavcan
-  [de-]serialization code with custom framing/scheduling.
-
-
 ## Hardware revision 3, firmware commit 63433cb (2015-09-04)
 
 ### Changes — firmware
@@ -37,6 +25,14 @@ Updated 2015-09-04
 ### Known issues — firmware
 
 * [FIXED] Configuration of motors with unknown pole counts is difficult.
+* [FIXED] Very low speed operation is difficult to achieve with the speed
+  controller; this would require a position controller to get right.
+* [FIXED] UAVCAN support has not been tested extensively. In particular, it's
+  possible that busy CAN buses will increase processing latency to an
+  unacceptable degree (hardware filtering is not yet implemented).
+* [FIXED] For flash capacity reasons, the ESC uses a custom UAVCAN
+  implementation. It would be better to re-use the libuavcan
+  [de-]serialization code with custom framing/scheduling.
 
 ### Known issues — hardware
 
