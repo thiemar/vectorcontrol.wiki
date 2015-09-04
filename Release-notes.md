@@ -1,18 +1,49 @@
 # Release notes
 
-Updated 2015-05-06
+Updated 2015-09-04
 
 
 ## Anticipated issues
 
-* Very low speed operation is difficult to achieve with the speed controller;
-  this would require a position controller to get right.
-* UAVCAN support has not been tested extensively. In particular, it's
+* [FIXED] Very low speed operation is difficult to achieve with the speed
+  controller; this would require a position controller to get right.
+* [FIXED] UAVCAN support has not been tested extensively. In particular, it's
   possible that busy CAN buses will increase processing latency to an
   unacceptable degree (hardware filtering is not yet implemented).
-* For flash capacity reasons, the ESC uses a custom UAVCAN
+* [FIXED] For flash capacity reasons, the ESC uses a custom UAVCAN
   implementation. It would be better to re-use the libuavcan
   [de-]serialization code with custom framing/scheduling.
+
+
+## Hardware revision 3, firmware commit 63433cb (2015-09-04)
+
+### Changes — firmware
+
+* Removed PWM control option.
+* Added support for audio via the UAVCAN BeepCommand, including while the
+  motor is running.
+* Added UAVCAN bootloader.
+* Added open-loop startup mode to improve compatibility with a wider variety
+  of motors.
+* Added automatic Kv identification, so most motors require no configuration
+  at all.
+* Added thrust controller, so if propeller/rotor parameters are available the
+  ESC can compensate for changes in wind/inflow velocity automatically.
+* Added power and thrust estimation in extended ESC status messages.
+* Added rotate-while-armed support.
+* Transitioned UI to use only UAVCAN messages.
+* Added support for PX4ESC 1.6 hardware.
+
+### Known issues — firmware
+
+* [FIXED] Configuration of motors with unknown pole counts is difficult.
+
+### Known issues — hardware
+
+* [FIXED] No thermal solution available; if running above 16 V, 20 A ensure
+  adequate airflow is available and keep an eye on temperature. The suggested
+  limit with no heatsink is 27 V, 20 A but thermal issues may be encountered
+  below this limit depending on airflow and ambient temperature.
 
 
 ## Hardware revision 3, firmware commit f15ac82 (2015-05-06)
