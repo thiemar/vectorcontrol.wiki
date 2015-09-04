@@ -151,7 +151,7 @@ the page, and charts on the right.
 If you intend to use UAVCAN with multiple ESCs, the ESC index should be set.
 This is essentially equivalent to the RC channel in traditional PWM setups;
 PWM channel 1 should be set as ESC index 0, PWM channel 2 should be set as ESC
-index 0, and so forth.
+index 1, and so forth.
 
 Click "Apply configuration" to save changes to flash and restart the ESC.
 
