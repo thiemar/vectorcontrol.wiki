@@ -68,6 +68,8 @@ Alternatively, if not using the VM:
 2. Install the Python `pip` package (see https://pip.pypa.io/en/latest/installing.html).
 3. Run `pip install tornado>=4.0 pyserial`.
 4. Clone the software repository at https://github.com/thiemar/vectorcontrol.git
+5. Clone the Python implementation of the UAVCAN protocol stack at https://github.com/UAVCAN/pyuavcan.git and install it. (Needed to update firmware and monitor via USB)
+
 
 ## Toolchain preparation
 
