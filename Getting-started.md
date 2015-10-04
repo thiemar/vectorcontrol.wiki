@@ -222,7 +222,7 @@ interface up:
 
 Two tools are relevant:
 
-* `uavcan_status_monitor`: run `./uavcan_status_monitor slcan0` to see live
+* `uavcan_monitor`: run `./uavcan_monitor slcan0` to see live
   status updates for each node on the UAVCAN network.
 * `uavcan_nodetool`: run `./uavcan_nodetool 126 slcan0` to join the UAVCAN
   network as node ID 126. This tool provides a command-line interface to
