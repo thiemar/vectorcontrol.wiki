@@ -64,11 +64,10 @@ After configuring authentication, run:
 
 Alternatively, if not using the VM:
 
-1. Install Python (version 2.6 or later).
+1. Install Python (version 2.7 or later).
 2. Install the Python `pip` package (see https://pip.pypa.io/en/latest/installing.html).
-3. Run `pip install tornado>=4.0 pyserial`.
+3. Run `pip install tornado>=4.0 pyserial uavcan`.
 4. Clone the software repository at https://github.com/thiemar/vectorcontrol.git
-5. Clone the Python implementation of the UAVCAN protocol stack at https://github.com/UAVCAN/pyuavcan.git and install it. (Needed to update firmware and monitor via USB)
 
 
 ## Toolchain preparation
@@ -117,18 +116,15 @@ necessary.
 
 ## Firmware update
 
-Prior to testing, ensure you are running the latest firmware. This can be
-downloaded from http://thiemar.com/downloads/vectorcontrol-latest.zip
+Prior to testing, ensure you are running the latest firmware. This can be compiled by running `make -j8` from within the `/home/dev/workspace/vectorcontrol` directory.
 
-After downloading the .zip archive:
+Then:
 
-1. Extract the enclosed .uavcan file and copy it to the
-   `/home/dev/workspace/vectorcontrol/firmware` directory.
-2. Connector your CAN adapter.
-3. `cd` into the `tools` directory in the `vectorcontrol` repository.
-4. Run `python ui.py --dsdl /home/dev/workspace/pyuavcan/dsdl/uavcan --firmware /home/dev/workspace/vectorcontrol/firmware --port 8080 /dev/ttyACM0` (you may need
+1. Connect your CAN adapter.
+2. `cd` into the `tools` directory in the `vectorcontrol` repository.
+3. Run `python ui.py --firmware /home/dev/workspace/vectorcontrol/firmware --port 8080 /dev/ttyACM0` (you may need
    to change `/dev/ttyACM0` to point to the CAN adapter's tty device).
-5. Power up the ESC. Wait for it to complete; after it does, the ESC will
+4. Power up the ESC. Wait for the firmware update to complete; after it does, the ESC will
    restart.
 
 If you are unable to connect to the ESC, ensure it is powered up, and check
@@ -142,7 +138,7 @@ management interface:
 
 1. Connect your CAN adapter.
 2. `cd` into the `tools` directory in the `vectorcontrol` repository.
-3. Run `python ui.py --dsdl /home/dev/workspace/pyuavcan/dsdl/uavcan --firmware /home/dev/workspace/vectorcontrol/firmware --port 8080 /dev/ttyACM0` (you may need to change
+3. Run `python ui.py --firmware /home/dev/workspace/vectorcontrol/firmware --port 8080 /dev/ttyACM0` (you may need to change
    `/dev/ttyACM0` to point to the CAN adapter's tty device).
 4. Open your web browser and navigate to http://localhost:8080/
 5. Power the ESC up
@@ -151,7 +147,7 @@ You should now see a series of configuration options on the left-hand side of
 the page, and charts on the right.
 
 If you intend to use UAVCAN with multiple ESCs, the ESC index should be set.
-This is essentially equivalent to the RC channel in traditional PWM setups;
+This is equivalent to the RC channel in traditional PWM setups;
 PWM channel 1 should be set as ESC index 0, PWM channel 2 should be set as ESC
 index 1, and so forth.
 
