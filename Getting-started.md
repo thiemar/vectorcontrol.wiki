@@ -232,32 +232,30 @@ Before using the ESC in an aircraft, ensure that you have conducted tests with
 the motor and propeller you will use, and the ESC functions reliably with that
 combination.
 
-If rpm control is in use, two tests are recommended prior to flight:
+Two tests are recommended prior to flight:
 
-* Control mode: rpm
 * Command type: step
-* From setpoint: twice your motor's Kv rating in rpm
-* To setpoint: your motor's maximum achievable speed in rpm
+* From setpoint: 0
+* To setpoint: 50
 * Low time: 1 s
 * Rise time: 0.01 s
 * High time: 1 s
 * Fall time: 1 s
 
-This first test causes the motor to accelerate from a very low speed to full
+This first test causes the motor to accelerate from a very low speed to 50%
 throttle in the shortest time possible. If the ESC loses sync during the step,
 reduce the acceleration gain, acceleration torque limit, current limit and/or
 acceleration rise time.
 
-* Control mode: rpm
 * Command type: sweep
-* From setpoint: twice your motor's Kv rating in rpm
-* To setpoint: your motor's maximum achievable speed
+* From setpoint: 10
+* To setpoint: 90
 * From frequency: 0.25 Hz
 * To frequency: 4 Hz
 * Sweep rise time: 20 s
 
 This test causes the motor to follow a sinusoidal setpoint increasing in
-frequency from 0.25 Hz to 4 Hz, over its full speed range. If the ESC loses
+frequency from 0.25 Hz to 4 Hz, over 80% of its full speed range. If the ESC loses
 sync during the high-frequency part of the sweep, or motor vibration or prop
 load is unacceptable, reduce the acceleration gain and/or acceleration rise
 time until the speed response is sufficiently diminished in magnitude.
